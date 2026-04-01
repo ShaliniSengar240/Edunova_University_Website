@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - EduNova University</title>
+    <link rel="stylesheet" href="../stylee.css">
+    <link rel="stylesheet" href="../CSS/courses.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">  
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <!-- Include API (auth persistence via localStorage token and nav auth handling) -->
+    <script src="../js/api.js"></script>
+
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check">
+          <i  class="fa fa-bars" id="checkbtn"></i>
+          <i  class="fa fa-close" id="cancel"></i>
+        </label>
+        <img src="../assets/logo/logo2.jpg" class="logo">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="../index.html#testimonials">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Log In</a></li>
+          <li>
+            <div class="nav-search-wrapper">
+              <input type="text" id="navSearchInput" placeholder="Search courses..." autocomplete="off">
+              <button id="navSearchBtn" type="button" title="Search"><i class="fa fa-search"></i></button>
+            </div>
+          </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="courses-hero">
+        <div class="hero-content">
+            <h1>Our Academic Programs</h1>
+            <p>Discover your path to success with our comprehensive degree programs</p>
+        </div>
+    </div>
+
+    <!-- Programs Overview -->
+    <div class="programs-overview">
+        <div class="overview-container">
+            <h2>Explore Our Programs</h2>
+            <p>EduNova University offers a wide range of undergraduate and graduate programs designed to prepare students for successful careers in their chosen fields. Our curriculum combines theoretical knowledge with practical experience.</p>
+        </div>
+    </div>
+
+        <!-- Dynamic Programs Section (loaded from database) -->
+    <section class="programs-section" id="all-programs-section">
+        <div class="programs-container">
+
+            <!-- Loading state -->
+            <div id="coursesLoadingState" style="text-align:center; padding: 60px 20px; color: #666;">
+                <i class="fa fa-spinner fa-spin" style="font-size:40px; color:rgb(10,10,110); display:block; margin-bottom:15px;"></i>
+                <p style="font-size:18px;">Loading programs...</p>
+            </div>
+
+            <!-- Empty state -->
+            <div id="coursesEmptyState" style="display:none; text-align:center; padding:60px 20px; color:#666;">
+                <i class="fa fa-inbox" style="font-size:50px; display:block; margin-bottom:15px; color:#ccc;"></i>
+                <p style="font-size:18px;">No programs available yet. Please check back soon.</p>
+            </div>
+
+            <!-- Bachelor section (rendered dynamically) -->
+            <div id="bachelorSection" style="display:none;">
+                <div class="section-title">
+                    <h2>Bachelor's Degree Programs</h2>
+                    <div class="title-underline"></div>
+                    <p>Undergraduate programs designed to build strong foundations for your career</p>
+                </div>
+                <div class="programs-grid" id="bachelorGrid"></div>
+            </div>
+
+            <!-- Master section (rendered dynamically) -->
+            <div id="masterSection" style="display:none; margin-top:60px;">
+                <div class="section-title">
+                    <h2>Master's Degree Programs</h2>
+                    <div class="title-underline"></div>
+                    <p>Advanced graduate programs for specialization and career advancement</p>
+                </div>
+                <div class="programs-grid" id="masterGrid"></div>
+            </div>
+
+            <!-- Diploma & Certificate section (rendered dynamically) -->
+            <div id="otherSection" style="display:none; margin-top:60px;">
+                <div class="section-title">
+                    <h2>Diploma &amp; Certificate Programs</h2>
+                    <div class="title-underline"></div>
+                    <p>Focused short-term programs to upskill and specialise quickly</p>
+                </div>
+                <div class="programs-grid" id="otherGrid"></div>
+            </div>
+
+        </div>
+    </section>
+
+        <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Start Your Journey?</h2>
+            <p>Join thousands of students who have transformed their careers with EduNova University</p>
+            <button class="cta-btn" onclick="window.location.href='contact.html'">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+       <footer class="footer">
+        <div class="conn">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>User Links</h4>
+                        <ul>
+                            <li><a href="../index.html" >Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="courses.html">Courses</a></li>
+                            <li><a href="../index.html#testimonials">Testimonials</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="login.html">Log In</a></li>
+                        </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Core Values</h4>
+                        <ul>
+                            <li><a>Excellence</a></li>
+                            <li><a>Integrity</a></li>
+                            <li><a>Diversity</a></li>
+                            <li><a>Innovation</a></li>
+                        </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Courses</h4>
+                        <ul>
+                            <li><a>UI/UX Designer Courses</a></li>
+                            <li><a>PHP Shopify Courses</a></li>
+                            <li><a>Photoshop Web DESIGN</a></li>
+                            <li><a>Sketch Mobile App</a></li>
+                        </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                            <a href="https://x.com/"><i class="fab fa-x"></i></a>
+                            <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://in.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+
+                        </div>
+                </div>
+            </div>
+        </div>
+       </footer>
+
+    <script>
+    // Icon map: guess a FontAwesome icon based on course name keywords
+    function getCourseIcon(name) {
+        const n = name.toLowerCase();
+        if (n.includes('computer') || n.includes('software') || n.includes('cyber') || n.includes('it ') || n.includes('information tech')) return 'fa-laptop';
+        if (n.includes('business') || n.includes('mba') || n.includes('management') || n.includes('bba')) return 'fa-briefcase';
+        if (n.includes('commerce') || n.includes('accounting') || n.includes('finance') || n.includes('banking')) return 'fa-line-chart';
+        if (n.includes('engineering') || n.includes('mechanical') || n.includes('electrical') || n.includes('civil')) return 'fa-cogs';
+        if (n.includes('science') || n.includes('physics') || n.includes('chemistry') || n.includes('biology')) return 'fa-flask';
+        if (n.includes('arts') || n.includes('design') || n.includes('media') || n.includes('communication')) return 'fa-paint-brush';
+        if (n.includes('pharma') || n.includes('medical') || n.includes('health') || n.includes('nursing')) return 'fa-medkit';
+        if (n.includes('law') || n.includes('legal') || n.includes('llb')) return 'fa-balance-scale';
+        if (n.includes('architect')) return 'fa-building-o';
+        if (n.includes('data') || n.includes('analytics') || n.includes('statistics')) return 'fa-database';
+        if (n.includes('education') || n.includes('teaching')) return 'fa-graduation-cap';
+        if (n.includes('environment') || n.includes('ecology') || n.includes('sustainability')) return 'fa-leaf';
+        if (n.includes('social') || n.includes('sociology') || n.includes('psychology')) return 'fa-users';
+        if (n.includes('economics') || n.includes('economic')) return 'fa-university';
+        if (n.includes('journalism') || n.includes('film') || n.includes('mass')) return 'fa-film';
+        if (n.includes('public health') || n.includes('epidemiology')) return 'fa-heartbeat';
+        if (n.includes('technology') || n.includes('m.tech') || n.includes('mtech')) return 'fa-rocket';
+        if (n.includes('international')) return 'fa-globe';
+        if (n.includes('security')) return 'fa-shield';
+        if (n.includes('statistics') || n.includes('maths') || n.includes('math')) return 'fa-bar-chart';
+        return 'fa-book';
+    }
+
+    function buildCourseCard(course) {
+        const fee = course.fee != null
+            ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(course.fee)
+            : 'Contact for fee';
+
+        const desc = course.description || 'A comprehensive program designed to prepare students for success in their field.';
+        const icon = getCourseIcon(course.name);
+
+        const card = document.createElement('div');
+        card.className = 'program-card';
+        card.dataset.courseId = course.id;
+        card.dataset.courseName = course.name;
+        card.innerHTML = `
+            <div class="program-icon">
+                <i class="fa ${icon}"></i>
+            </div>
+            <h3>${course.name}</h3>
+            <p class="duration"><i class="fa fa-clock-o"></i> ${course.duration} | <i class="fa fa-calendar"></i> Full-time</p>
+            <p class="fee"><i class="fa fa-inr"></i> Fee: ${fee}</p>
+            <p class="description">${desc}</p>
+            <button class="apply-btn" data-course-id="${course.id}">Apply Now</button>
+        `;
+
+        card.querySelector('.apply-btn').addEventListener('click', () => handleApply(course));
+        return card;
+    }
+
+    function handleApply(course) {
+        if (!isLoggedIn()) {
+            alert('Please login as a student to apply.');
+            window.location.href = 'login.html';
+            return;
+        }
+        const user = getCurrentUser();
+        if (!user || user.role !== 'student') {
+            alert('Student login required to apply for courses.');
+            window.location.href = 'login.html';
+            return;
+        }
+        window.location.href = `apply.html?courseId=${encodeURIComponent(course.id)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        if (typeof getAllCourses === 'undefined') {
+            console.error('api.js not loaded.');
+            return;
+        }
+
+        const loadingEl = document.getElementById('coursesLoadingState');
+        const emptyEl   = document.getElementById('coursesEmptyState');
+        const bachSec   = document.getElementById('bachelorSection');
+        const masterSec = document.getElementById('masterSection');
+        const otherSec  = document.getElementById('otherSection');
+        const bachGrid  = document.getElementById('bachelorGrid');
+        const masterGrid= document.getElementById('masterGrid');
+        const otherGrid = document.getElementById('otherGrid');
+
+        try {
+            const result  = await getAllCourses();
+            const courses = result.courses || [];
+
+            loadingEl.style.display = 'none';
+
+            if (courses.length === 0) {
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            const bachelors   = courses.filter(c => c.type === 'Bachelor');
+            const masters     = courses.filter(c => c.type === 'Master');
+            const others      = courses.filter(c => c.type === 'Diploma' || c.type === 'Certificate');
+
+            if (bachelors.length > 0) {
+                bachelors.forEach(c => bachGrid.appendChild(buildCourseCard(c)));
+                bachSec.style.display = 'block';
+            }
+            if (masters.length > 0) {
+                masters.forEach(c => masterGrid.appendChild(buildCourseCard(c)));
+                masterSec.style.display = 'block';
+            }
+            if (others.length > 0) {
+                others.forEach(c => otherGrid.appendChild(buildCourseCard(c)));
+                otherSec.style.display = 'block';
+            }
+
+            // If none of the type buckets matched (e.g. unexpected types), fall back to showing all in one grid
+            if (bachelors.length === 0 && masters.length === 0 && others.length === 0) {
+                bachSec.querySelector('.section-title h2').textContent = 'All Programs';
+                bachSec.querySelector('.section-title p').textContent = 'Browse all available programs';
+                courses.forEach(c => bachGrid.appendChild(buildCourseCard(c)));
+                bachSec.style.display = 'block';
+            }
+
+        // Apply URL search query now that all cards are in the DOM
+        if (window.EduSearch) window.EduSearch.applyURLQuery();
+
+        } catch (err) {
+            loadingEl.style.display = 'none';
+            console.error('Error loading courses:', err);
+            document.getElementById('all-programs-section').innerHTML = `
+                <div class="programs-container" style="text-align:center; padding: 60px 20px; color: #c0392b;">
+                    <i class="fa fa-exclamation-triangle" style="font-size:40px; display:block; margin-bottom:15px;"></i>
+                    <p style="font-size:18px;">Unable to load programs. Please ensure the backend is running.</p>
+                </div>
+            `;
+        }
+    });
+    </script>
+    <script src="js/search.js"></script>
+</body>
+</html>

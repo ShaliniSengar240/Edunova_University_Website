@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduNova University</title>
+    <link rel="stylesheet" href="../stylee.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">  
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+   
+    <script>
+        // If already logged in, skip the login page and go to the appropriate dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof isLoggedIn === 'function' && isLoggedIn()) {
+                const user = getCurrentUser();
+                if (user && user.role === 'admin') {
+                    window.location.href = './admin.html';
+                } else {
+                    window.location.href = './dashboard.html';
+                }
+            }
+        });
+    </script>
+
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check">
+          <i  class="fa fa-bars" id="checkbtn"></i>
+          <i  class="fa fa-close" id="cancel"></i>
+        </label>
+        <img src="../assets/logo/logo2.jpg" class="logo">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="../index.html#testimonials">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Log In</a></li>
+          <li>
+            <div class="nav-search-wrapper">
+              <input type="text" id="navSearchInput" placeholder="Search courses..." autocomplete="off">
+              <button id="navSearchBtn" type="button" title="Search"><i class="fa fa-search"></i></button>
+            </div>
+          </li>
+        </ul>
+    </nav>
+
+    <!-- Login Section -->
+    <div class="login-container">
+        <div class="login-wrapper">
+            <!-- Left Side - Login Form -->
+            <div class="login-form-section">
+                <div class="login-header">
+                    <h1>Welcome Back</h1>
+                    <p>Login to access your student portal</p>
+                </div>
+
+                <form class="login-form">
+                    <!-- Role Selection -->
+                    <div class="role-tabs">
+                        <button type="button" class="role-tab active" onclick="switchRole('student')">
+                            <i class="fa fa-user"></i> Student
+                        </button>
+                        
+                        <button type="button" class="role-tab" onclick="switchRole('admin')">
+                            <i class="fa fa-cog"></i> Admin
+                        </button>
+                    </div>
+
+                    <!-- Email/Username Input -->
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fa fa-envelope"></i> Email 
+                        </label>
+                        <input type="text" id="username" name="username" placeholder="Enter your email or student ID" required>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fa fa-lock"></i> Password
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                            <i class="fa fa-eye toggle-password" onclick="togglePassword()"></i>
+                        </div>
+                    </div>
+
+                    <!-- Forgot Password -->
+                    <div class="form-options" style="justify-content:flex-end;">
+                        <a href="#" class="forgot-password" onclick="openForgotModal(); return false;">Forgot Password?</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="login-btn">
+                        <i class="fa fa-sign-in"></i> Login
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- Social Login -->
+                    <!-- <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i> Login with Google
+                        </button>
+                        <button type="button" class="social-btn microsoft">
+                            <i class="fab fa-microsoft"></i> Login with Microsoft
+                        </button>
+                    </div> -->
+
+                   <!-- Register Link -->
+                    <div class="register-link">
+                        <p>Don't have an account? <a href="register.html">Register Now</a></p>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Right Side - Info Section -->
+            <div class="login-info-section">
+                <div class="info-content">
+                    <div class="info-icon">
+                        <img src="../assets/logo/logo1.png" alt="EduNova Logo">
+                    </div>
+                    <h2>EduNova University</h2>
+                    <p>Login Portal</p>
+                    
+                    <div class="info-features">
+                        <div class="feature-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Apply for Courses</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>View Your Courses</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Manage Your Courses</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Connect with Us</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Access Resources</span>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <p><i class="fa fa-question-circle"></i> Need Help?</p>
+                        <a href="contact.html">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+     <footer class="footer">
+        <div class="conn">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>User Links</h4>
+                        <ul>
+                            <li><a href="../index.html" >Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="courses.html">Courses</a></li>
+                            <li><a href="../index.html#testimonials">Testimonials</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="login.html">Log In</a></li>
+                        </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Core Values</h4>
+                        <ul>
+                            <li><a>Excellence</a></li>
+                            <li><a>Integrity</a></li>
+                            <li><a>Diversity</a></li>
+                            <li><a>Innovation</a></li>
+                        </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Courses</h4>
+                        <ul>
+                            <li><a>UI/UX Designer Courses</a></li>
+                            <li><a>PHP Shopify Courses</a></li>
+                            <li><a>Photoshop Web DESIGN</a></li>
+                            <li><a>Sketch Mobile App</a></li>
+                        </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                            <a href="https://x.com/"><i class="fab fa-x"></i></a>
+                            <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://in.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+
+                        </div>
+                </div>
+            </div>
+        </div>
+       </footer>
+
+   <script>
+       // Switch between Student, Faculty, Admin roles
+       function switchRole(role) {
+           const tabs = document.querySelectorAll('.role-tab');
+           tabs.forEach(tab => tab.classList.remove('active'));
+           event.target.closest('.role-tab').classList.add('active');
+
+           // Hide OR divider and register link for admin, show for student
+           const registerLink = document.querySelector('.register-link');
+           const divider = document.querySelector('.divider');
+           const hide = role === 'admin';
+           if (registerLink) registerLink.style.display = hide ? 'none' : '';
+           if (divider) divider.style.display = hide ? 'none' : '';
+
+           console.log('Switched to:', role);
+       }
+
+       // Toggle password visibility
+       function togglePassword() {
+           const passwordInput = document.getElementById('password');
+           const toggleIcon = document.querySelector('.toggle-password');
+           
+           if (passwordInput.type === 'password') {
+               passwordInput.type = 'text';
+               toggleIcon.classList.remove('fa-eye');
+               toggleIcon.classList.add('fa-eye-slash');
+           } else {
+               passwordInput.type = 'password';
+               toggleIcon.classList.remove('fa-eye-slash');
+               toggleIcon.classList.add('fa-eye');
+           }
+       }
+   </script>
+
+
+
+
+    <script>
+        // Handle login form submission
+        document.querySelector('.login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Normalize inputs to avoid whitespace causing "Invalid credentials"
+        let email = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        if (email.includes('@')) email = email.toLowerCase();
+        const role = document.querySelector('.role-tab.active').textContent.toLowerCase().includes('admin') ? 'admin' : 'student';
+        
+        console.log('Attempting login with:', { email, role });
+        console.log('API_BASE_URL:', typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'NOT DEFINED');
+        
+        try {
+            const result = await login(email, password, role);
+            console.log('Login result:', result);
+            alert('Login successful!');
+            
+            // Redirect based on role
+            if (result.user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        } catch (error) {
+            console.error('Login error details:', error);
+            alert('Login failed: ' + error.message);
+        }
+    });
+    </script>
+
+    <script src="../js/api.js " defer></script>
+    <script src="../js/search.js"></script>
+
+    <!-- ==================== FORGOT PASSWORD MODAL ==================== -->
+    <div id="forgotModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); overflow-y:auto;">
+        <div style="background:white; border-radius:12px; width:90%; max-width:480px; margin:5% auto; box-shadow:0 10px 40px rgba(0,0,0,0.2); overflow:hidden;">
+            <div style="background:linear-gradient(135deg,rgb(10,10,110),rgb(63,38,163)); padding:20px 25px; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="color:white; margin:0; font-size:18px;"><i class="fa fa-shield" style="margin-right:8px;"></i>Reset Password</h3>
+                <span onclick="closeForgotModal()" style="color:white; font-size:24px; cursor:pointer; line-height:1;">&times;</span>
+            </div>
+            <div style="padding:24px 25px;">
+                <div id="forgotMsg" style="display:none; padding:12px 14px; border-radius:8px; font-size:14px; font-weight:600; margin-bottom:16px;"></div>
+
+                <!-- Step 1: Enter email -->
+                <div id="step1">
+                    <p style="color:#555; font-size:14px; margin-bottom:20px;">Enter your registered email address to begin the identity verification process.</p>
+                    <div style="margin-bottom:20px;">
+                        <label style="display:block; font-weight:600; color:rgb(10,10,110); margin-bottom:7px; font-size:14px;">Email Address</label>
+                        <input type="email" id="forgotEmail" placeholder="Enter your registered email"
+                            style="width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; outline:none; box-sizing:border-box;"
+                            onfocus="this.style.borderColor='rgb(63,38,163)'" onblur="this.style.borderColor='#e0e0e0'"
+                            onkeydown="if(event.key==='Enter') goToStep2()">
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button type="button" onclick="closeForgotModal()" style="flex:1; padding:12px; background:white; color:#666; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">Cancel</button>
+                        <button type="button" onclick="goToStep2()" id="step1Btn"
+                            style="flex:2; padding:12px; background:rgb(10,10,110); color:white; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;"
+                            onmouseover="this.style.background='maroon'" onmouseout="this.style.background='rgb(10,10,110)'">
+                            <i class="fa fa-arrow-right" style="margin-right:6px;"></i>Continue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Answer security questions -->
+                <div id="step2" style="display:none;">
+                    <p style="color:#555; font-size:14px; margin-bottom:16px;">Answer all 5 security questions exactly as you set them during registration.</p>
+                    <div id="sqFields"></div>
+                    <div style="display:flex; gap:10px; margin-top:8px;">
+                        <button type="button" onclick="showStep(1)" style="flex:1; padding:12px; background:white; color:#666; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;"><i class="fa fa-arrow-left" style="margin-right:5px;"></i>Back</button>
+                        <button type="button" onclick="submitSecurityAnswers()" id="step2Btn"
+                            style="flex:2; padding:12px; background:rgb(10,10,110); color:white; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;"
+                            onmouseover="this.style.background='maroon'" onmouseout="this.style.background='rgb(10,10,110)'">
+                            <i class="fa fa-check" style="margin-right:6px;"></i>Verify Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Show temp password -->
+                <div id="step3" style="display:none; text-align:center; padding:10px 0;">
+                    <i class="fa fa-check-circle" style="font-size:48px; color:#27ae60; display:block; margin-bottom:14px;"></i>
+                    <h4 style="color:#1a1a2e; font-size:18px; margin-bottom:10px;">Identity Verified!</h4>
+                    <p style="color:#555; font-size:14px; margin-bottom:18px;">Hi <strong id="resetName"></strong>, here is your temporary password:</p>
+                    <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:16px;">
+                        <code id="tempPwDisplay" style="background:#f0f4ff; border:2px solid rgb(63,38,163); padding:10px 20px; border-radius:8px; font-size:18px; font-weight:700; color:rgb(10,10,110); letter-spacing:2px;"></code>
+                        <button type="button" onclick="copyTempPw()" style="background:rgb(63,38,163); color:white; border:none; border-radius:8px; padding:10px 14px; cursor:pointer; font-size:14px;">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                    <p style="color:#e74c3c; font-size:12px; margin-bottom:18px;"><i class="fa fa-exclamation-triangle"></i> Log in with this password and change it immediately.</p>
+                    <button type="button" onclick="closeForgotModal()"
+                        style="padding:11px 30px; background:rgb(10,10,110); color:white; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">
+                        Go to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const SECURITY_QUESTIONS = [
+        'What is your place of birth?',
+        'What is your mother tongue?',
+        "What was your childhood nickname?",
+        'What was your favorite subject in school?',
+        'What was the name of your primary school?'
+    ];
+
+    function openForgotModal() {
+        showStep(1);
+        document.getElementById('forgotEmail').value = '';
+        document.getElementById('forgotMsg').style.display = 'none';
+        document.getElementById('forgotModal').style.display = 'block';
+        setTimeout(() => document.getElementById('forgotEmail').focus(), 100);
+    }
+
+    function closeForgotModal() {
+        document.getElementById('forgotModal').style.display = 'none';
+    }
+
+    document.getElementById('forgotModal').addEventListener('click', function(e) {
+        if (e.target === this) closeForgotModal();
+    });
+
+    function showStep(n) {
+        document.getElementById('step1').style.display = n === 1 ? 'block' : 'none';
+        document.getElementById('step2').style.display = n === 2 ? 'block' : 'none';
+        document.getElementById('step3').style.display = n === 3 ? 'block' : 'none';
+        document.getElementById('forgotMsg').style.display = 'none';
+    }
+
+    function showForgotMsg(text, ok) {
+        const el = document.getElementById('forgotMsg');
+        el.textContent = text;
+        el.style.cssText = `display:block; padding:12px 14px; border-radius:8px; font-size:14px; font-weight:600; margin-bottom:16px; background:${ok ? '#e8f8f5' : '#fdecea'}; color:${ok ? '#16a085' : '#c0392b'}; border:1px solid ${ok ? '#a9dfbf' : '#f5c6cb'};`;
+    }
+
+    async function goToStep2() {
+        const email = document.getElementById('forgotEmail').value.trim();
+        if (!email) { showForgotMsg('Please enter your email address.', false); return; }
+
+        const btn = document.getElementById('step1Btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Checking...';
+
+        try {
+            // Verify the email exists before asking questions
+            const res = await fetch('http://localhost:3000/api/auth/check-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message);
+
+            // Build security question fields
+            const container = document.getElementById('sqFields');
+            container.innerHTML = SECURITY_QUESTIONS.map((q, i) => `
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:rgb(10,10,110); margin-bottom:5px;">${q}</label>
+                    <input type="text" id="sq${i+1}" placeholder="Your answer"
+                        style="width:100%; padding:10px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:13px; outline:none; box-sizing:border-box;"
+                        onfocus="this.style.borderColor='rgb(63,38,163)'" onblur="this.style.borderColor='#e0e0e0'">
+                </div>
+            `).join('');
+
+            showStep(2);
+        } catch (err) {
+            showForgotMsg(err.message, false);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa fa-arrow-right" style="margin-right:6px;"></i>Continue';
+        }
+    }
+
+    async function submitSecurityAnswers() {
+        const email   = document.getElementById('forgotEmail').value.trim();
+        const answers = SECURITY_QUESTIONS.map((_, i) => (document.getElementById(`sq${i+1}`)?.value || '').trim());
+
+        if (answers.some(a => !a)) { showForgotMsg('Please answer all 5 questions.', false); return; }
+
+        const btn = document.getElementById('step2Btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Verifying...';
+
+        try {
+            const res = await fetch('http://localhost:3000/api/auth/forgot-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, answers })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message);
+
+            // Show temp password
+            document.getElementById('resetName').textContent = data.name || 'there';
+            document.getElementById('tempPwDisplay').textContent = data.tempPassword;
+            showStep(3);
+        } catch (err) {
+            showForgotMsg(err.message, false);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa fa-check" style="margin-right:6px;"></i>Verify Answers';
+        }
+    }
+
+    function copyTempPw() {
+        const pw = document.getElementById('tempPwDisplay').textContent;
+        navigator.clipboard.writeText(pw).then(() => {
+            const btn = document.querySelector('#step3 button[onclick="copyTempPw()"]');
+            btn.innerHTML = '<i class="fa fa-check"></i>';
+            setTimeout(() => btn.innerHTML = '<i class="fa fa-copy"></i>', 1500);
+        });
+    }
+    </script>
+</body>
+</html>

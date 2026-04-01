@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - EduNova University</title>
+    <link rel="stylesheet" href="../stylee.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <script src="../js/api.js" defer></script>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check">
+            <i class="fa fa-bars" id="checkbtn"></i>
+            <i class="fa fa-close" id="cancel"></i>
+        </label>
+        <img src="../assets/logo/logo2.jpg" class="logo">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="../index.html#testimonials">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li>
+                <div class="nav-search-wrapper">
+                    <input type="text" id="navSearchInput" placeholder="Search courses..." autocomplete="off">
+                    <button id="navSearchBtn" type="button" title="Search"><i class="fa fa-search"></i></button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ==================== CANCEL APPLICATION MODAL ==================== -->
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cancel Application</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to cancel this application?</p>
+                <p class="modal-warning">This action cannot be undone.</p>
+                <p id="cancelCourseName" style="font-weight:bold; color:rgb(10,10,110); margin-top:15px;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" onclick="closeCancelModal()">No, Keep It</button>
+                <button class="modal-btn confirm-btn" onclick="confirmCancelApplication()">Yes, Cancel Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD LAYOUT ==================== -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="profile-image">
+                    <i class="fa fa-user-circle"></i>
+                </div>
+                <h3 id="studentName">Student</h3>
+                <p class="user-id" id="studentId">Student ID: -</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active">
+                        <a href="#applications">
+                            <i class="fa fa-file-text"></i>
+                            <span>My Applications</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#enrolled">
+                            <i class="fa fa-book"></i>
+                            <span>Enrolled Courses</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#documents">
+                            <i class="fa fa-folder"></i>
+                            <span>Documents</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#change-password">
+                            <i class="fa fa-lock"></i>
+                            <span>Change Password</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="logout" id="logoutBtn">
+                            <i class="fa fa-sign-out"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+
+            <!-- Welcome -->
+            <div class="welcome-section">
+                <div>
+                    <h1 id="welcomeTitle">Welcome Back!</h1>
+                    <p>Here's an overview of your applications and progress</p>
+                </div>
+                <button class="new-application-btn" onclick="window.location.href='courses.html'">
+                    <i class="fa fa-plus"></i> New Application
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pending"><i class="fa fa-clock-o"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statPending">0</h3>
+                        <p>Pending Applications</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon approved"><i class="fa fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statApproved">0</h3>
+                        <p>Approved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon review"><i class="fa fa-search"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statReview">0</h3>
+                        <p>Under Review</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total"><i class="fa fa-file-text-o"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statTotal">0</h3>
+                        <p>Total Applications</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Applications -->
+            <div class="applications-section" id="applications">
+                <div class="section-header">
+                    <h2>My Course Applications</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterApplications('all', this)">All</button>
+                        <button class="filter-btn" onclick="filterApplications('pending', this)">Pending</button>
+                        <button class="filter-btn" onclick="filterApplications('approved', this)">Approved</button>
+                        <button class="filter-btn" onclick="filterApplications('review', this)">Under Review</button>
+                    </div>
+                </div>
+                <div class="applications-list" id="applicationsList">
+                    <div style="text-align:center; padding:30px; color:#666;">Loading your applications...</div>
+                </div>
+            </div>
+
+            <!-- Enrolled Courses -->
+            <div class="enrolled-section" id="enrolled">
+                <div class="section-header">
+                    <h2>Enrolled Courses</h2>
+                </div>
+                <div class="applications-list" id="enrolledCoursesList">
+                    <div style="text-align:center; padding:30px; color:#666;">No enrolled courses yet. Approved applications will appear here.</div>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="documents-section" id="documents">
+                <div class="section-header">
+                    <h2>Submitted Documents</h2>
+                </div>
+                <div class="applications-list" id="documentsList">
+                    <div style="text-align:center; padding:30px; color:#666;">No documents found yet. Submit an application with uploaded documents to see them here.</div>
+                </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="applications-section" id="change-password" style="margin-top:30px;">
+                <div class="section-header">
+                    <h2><i class="fa fa-lock" style="margin-right:8px; color:rgb(10,10,110);"></i>Change Password</h2>
+                </div>
+                <div style="max-width:520px; padding:10px 0;">
+                    <div class="form-group" style="margin-bottom:20px;">
+                        <label style="display:block; font-weight:600; color:rgb(10,10,110); margin-bottom:8px; font-size:14px;">
+                            <i class="fa fa-lock" style="margin-right:5px;"></i> Current Password
+                        </label>
+                        <div style="position:relative;">
+                            <input type="password" id="cpCurrentPassword" placeholder="Enter your current password"
+                                style="width:100%; padding:12px 42px 12px 14px; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; outline:none; transition:border-color 0.3s;">
+                            <i class="fa fa-eye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#999;cursor:pointer;"
+                                onclick="toggleCPField('cpCurrentPassword', this)"></i>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:20px;">
+                        <label style="display:block; font-weight:600; color:rgb(10,10,110); margin-bottom:8px; font-size:14px;">
+                            <i class="fa fa-key" style="margin-right:5px;"></i> New Password
+                        </label>
+                        <div style="position:relative;">
+                            <input type="password" id="cpNewPassword" placeholder="At least 6 characters"
+                                style="width:100%; padding:12px 42px 12px 14px; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; outline:none; transition:border-color 0.3s;">
+                            <i class="fa fa-eye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#999;cursor:pointer;"
+                                onclick="toggleCPField('cpNewPassword', this)"></i>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:25px;">
+                        <label style="display:block; font-weight:600; color:rgb(10,10,110); margin-bottom:8px; font-size:14px;">
+                            <i class="fa fa-check-circle" style="margin-right:5px;"></i> Confirm New Password
+                        </label>
+                        <div style="position:relative;">
+                            <input type="password" id="cpConfirmPassword" placeholder="Re-enter new password"
+                                style="width:100%; padding:12px 42px 12px 14px; border:2px solid #e0e0e0; border-radius:8px; font-size:14px; outline:none; transition:border-color 0.3s;">
+                            <i class="fa fa-eye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#999;cursor:pointer;"
+                                onclick="toggleCPField('cpConfirmPassword', this)"></i>
+                        </div>
+                    </div>
+                    <div id="cpMessage" style="display:none; padding:12px 16px; border-radius:8px; font-size:14px; font-weight:600; margin-bottom:18px;"></div>
+                    <button onclick="submitChangePassword()"
+                        style="padding:13px 32px; background:rgb(10,10,110); color:white; border:none; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; transition:background 0.3s;"
+                        onmouseover="this.style.background='maroon'" onmouseout="this.style.background='rgb(10,10,110)'">
+                        <i class="fa fa-save" style="margin-right:7px;"></i> Update Password
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-section" style="margin-top:30px;">
+                <h2 style="color:rgb(10,10,110); font-size:26px; font-weight:700; margin-bottom:25px;">Quick Actions</h2>
+                <div class="quick-actions-grid">
+                    <div class="quick-action-card">
+                        <i class="fa fa-plus-circle"></i>
+                        <h3>Apply for New Course</h3>
+                        <p>Explore and apply for available programs</p>
+                        <button onclick="window.location.href='courses.html'">Browse Courses</button>
+                    </div>
+                    <div class="quick-action-card">
+                        <i class="fa fa-envelope"></i>
+                        <h3>Contact Admissions</h3>
+                        <p>Get help with your application</p>
+                        <button onclick="window.location.href='contact.html'">Contact Us</button>
+                    </div>
+                    <div class="quick-action-card">
+                        <i class="fa fa-file-text"></i>
+                        <h3>Application Status</h3>
+                        <p>Track your application progress</p>
+                        <button onclick="document.getElementById('applications').scrollIntoView({behavior:'smooth'})">Check Status</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div><!-- /.dashboard-container -->
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="conn">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>User Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Activities</h4>
+                    <ul>
+                        <li><a href="#">Become a Teacher</a></li>
+                        <li><a href="#">Maintenance</a></li>
+                        <li><a href="#">Language Packs</a></li>
+                        <li><a href="#">LearnPress</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Recent Courses</h4>
+                    <ul>
+                        <li><a href="#">UI/UX Designer Courses</a></li>
+                        <li><a href="#">PHP Shopify Courses</a></li>
+                        <li><a href="#">Photoshop Web Design</a></li>
+                        <li><a href="#">Sketch Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://x.com/"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://in.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+
+    // ── Cancel Modal ──────────────────────────────────────────────────────────
+
+    let applicationToCancel = null;
+
+    function openCancelModal(appId, courseName) {
+        applicationToCancel = appId;
+        document.getElementById('cancelCourseName').textContent = courseName;
+        document.getElementById('cancelModal').style.display = 'block';
+    }
+
+    function closeCancelModal() {
+        applicationToCancel = null;
+        document.getElementById('cancelModal').style.display = 'none';
+    }
+
+    window.onclick = function (event) {
+        const modal = document.getElementById('cancelModal');
+        if (event.target === modal) closeCancelModal();
+    };
+
+    async function confirmCancelApplication() {
+        if (!applicationToCancel) return;
+        const confirmBtn = document.querySelector('.confirm-btn');
+        confirmBtn.textContent = 'Cancelling...';
+        confirmBtn.disabled = true;
+        try {
+            const token = localStorage.getItem('token');
+            const response = await fetch(`http://localhost:3000/api/applications/${applicationToCancel}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.message || `Server returned ${response.status}`);
+            closeCancelModal();
+            alert('Application cancelled successfully.');
+            window.location.reload();
+        } catch (error) {
+            alert('Failed to cancel application: ' + error.message);
+            confirmBtn.textContent = 'Yes, Cancel Application';
+            confirmBtn.disabled = false;
+        }
+    }
+
+    // ── Filter applications ───────────────────────────────────────────────────
+
+    function filterApplications(status, btnEl) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        document.querySelectorAll('#applicationsList .application-card').forEach(card => {
+            card.style.display = (status === 'all' || card.classList.contains(status)) ? '' : 'none';
+        });
+    }
+
+    // ── Change Password ───────────────────────────────────────────────────────
+
+    function toggleCPField(fieldId, iconEl) {
+        const input = document.getElementById(fieldId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconEl.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = 'password';
+            iconEl.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    function showCPMessage(msg, isSuccess) {
+        const el = document.getElementById('cpMessage');
+        el.textContent = msg;
+        el.style.display = 'block';
+        el.style.background = isSuccess ? '#e8f8f5' : '#fdecea';
+        el.style.color      = isSuccess ? '#16a085'  : '#c0392b';
+        el.style.border     = isSuccess ? '1px solid #a9dfbf' : '1px solid #f5c6cb';
+    }
+
+    async function submitChangePassword() {
+        const current = document.getElementById('cpCurrentPassword').value;
+        const newPw   = document.getElementById('cpNewPassword').value;
+        const confirm = document.getElementById('cpConfirmPassword').value;
+        document.getElementById('cpMessage').style.display = 'none';
+        if (!current || !newPw || !confirm) { showCPMessage('Please fill in all fields.', false); return; }
+        if (newPw.length < 6)               { showCPMessage('New password must be at least 6 characters.', false); return; }
+        if (newPw !== confirm)              { showCPMessage('New password and confirmation do not match.', false); return; }
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch('http://localhost:3000/api/user/change-password', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ currentPassword: current, newPassword: newPw })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Failed to update password');
+            showCPMessage('✓ Password updated successfully!', true);
+            document.getElementById('cpCurrentPassword').value = '';
+            document.getElementById('cpNewPassword').value = '';
+            document.getElementById('cpConfirmPassword').value = '';
+        } catch (err) {
+            showCPMessage(err.message, false);
+        }
+    }
+
+    // ── Sidebar scroll navigation ─────────────────────────────────────────────
+
+    function initSidebarNav() {
+        document.querySelectorAll('.sidebar-menu a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetId = link.getAttribute('href').substring(1);
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return;
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+                if (link.parentElement) link.parentElement.classList.add('active');
+            });
+        });
+    }
+
+    // ── Render application cards ──────────────────────────────────────────────
+
+    function renderApplications(apps) {
+        const list          = document.getElementById('applicationsList');
+        const enrolledList  = document.getElementById('enrolledCoursesList');
+        const documentsList = document.getElementById('documentsList');
+
+        // Update stats
+        const counts = { pending: 0, approved: 0, rejected: 0, review: 0 };
+        apps.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
+        document.getElementById('statPending').textContent  = counts.pending;
+        document.getElementById('statApproved').textContent = counts.approved;
+        document.getElementById('statReview').textContent   = counts.review;
+        document.getElementById('statTotal').textContent    = apps.length;
+
+        if (apps.length === 0) {
+            list.innerHTML = `<div style="text-align:center;padding:30px;color:#666;">No applications yet. Click "New Application" to apply.</div>`;
+            return;
+        }
+
+        list.innerHTML = '';
+        enrolledList.innerHTML = '';
+        documentsList.innerHTML = '';
+        let hasEnrolled = false, hasDocuments = false;
+
+        apps.forEach(app => {
+            const status     = (app.status || 'pending').toLowerCase();
+            const courseName = app.course_name || 'Course';
+            const courseType = app.course_type || 'Program';
+            const duration   = app.duration || '';
+            const appId      = app.application_id || app.id || '-';
+            const appliedDate = app.created_at ? new Date(app.created_at).toLocaleDateString('en-IN') : '-';
+            const statusIcon  = { approved: 'fa-check-circle', review: 'fa-search', rejected: 'fa-times-circle', pending: 'fa-clock-o' }[status] || 'fa-clock-o';
+
+            // Application card
+            const cancelBtn = status === 'pending'
+                ? `<div class="application-actions">
+                       <button class="action-btn danger" onclick="openCancelModal('${appId}', '${courseName.replace(/'/g, "\\'")}')">
+                           <i class="fa fa-times"></i> Cancel Application
+                       </button>
+                   </div>`
+                : '';
+
+            const card = document.createElement('div');
+            card.className = `application-card ${status}`;
+            card.innerHTML = `
+                <div class="application-header">
+                    <div class="application-icon"><i class="fa fa-file-text"></i></div>
+                    <div class="application-title">
+                        <h3>${courseName}</h3>
+                        <p class="program-type">${courseType} • ${duration}</p>
+                    </div>
+                    <span class="status-badge ${status}">
+                        <i class="fa ${statusIcon}"></i> ${status.toUpperCase()}
+                    </span>
+                </div>
+                <div class="application-details">
+                    <div class="detail-item"><i class="fa fa-calendar"></i><span>Applied: ${appliedDate}</span></div>
+                    <div class="detail-item"><i class="fa fa-hashtag"></i><span>App ID: ${appId}</span></div>
+                </div>
+                ${cancelBtn}
+            `;
+            list.appendChild(card);
+
+            // Enrolled courses (approved only)
+            if (status === 'approved') {
+                hasEnrolled = true;
+                const ec = document.createElement('div');
+                ec.className = 'application-card enrolled';
+                ec.innerHTML = `
+                    <div class="application-header">
+                        <div class="application-icon"><i class="fa fa-graduation-cap"></i></div>
+                        <div class="application-title">
+                            <h3>${courseName}</h3>
+                            <p class="program-type">${courseType} • ${duration}</p>
+                        </div>
+                        <span class="status-badge approved"><i class="fa fa-check-circle"></i> ENROLLED</span>
+                    </div>
+                    <div class="application-details">
+                        <div class="detail-item"><i class="fa fa-calendar"></i><span>Enrolled on: ${appliedDate}</span></div>
+                        <div class="detail-item"><i class="fa fa-hashtag"></i><span>App ID: ${appId}</span></div>
+                    </div>
+                `;
+                enrolledList.appendChild(ec);
+            }
+
+            // Documents
+            if (app.additional_info) {
+                try {
+                    const info = JSON.parse(app.additional_info);
+                    const docs = info.documents || {};
+                    const has10th = !!docs.has10th, has12th = !!docs.has12th, hasBachelor = !!docs.hasBachelor;
+                    if (has10th || has12th || hasBachelor) {
+                        hasDocuments = true;
+                        const dc = document.createElement('div');
+                        dc.className = 'application-card documents-card';
+                        dc.innerHTML = `
+                            <div class="application-header">
+                                <div class="application-icon"><i class="fa fa-folder-open"></i></div>
+                                <div class="application-title">
+                                    <h3>${courseName}</h3>
+                                    <p class="program-type">Application ID: ${appId}</p>
+                                </div>
+                                <span class="status-badge ${status}"><i class="fa fa-file-text-o"></i> ${status.toUpperCase()}</span>
+                            </div>
+                            <div class="application-details">
+                                <div class="detail-item"><i class="fa ${has10th ? 'fa-check-circle' : 'fa-circle-o'}"></i><span>10th Marksheet: ${has10th ? 'Uploaded' : 'Not uploaded'}</span></div>
+                                <div class="detail-item"><i class="fa ${has12th ? 'fa-check-circle' : 'fa-circle-o'}"></i><span>12th Marksheet: ${has12th ? 'Uploaded' : 'Not uploaded'}</span></div>
+                                <div class="detail-item"><i class="fa ${hasBachelor ? 'fa-check-circle' : 'fa-circle-o'}"></i><span>Bachelor Marksheet: ${hasBachelor ? 'Uploaded' : 'Not uploaded / Not applicable'}</span></div>
+                            </div>
+                        `;
+                        documentsList.appendChild(dc);
+                    }
+                } catch (_) { /* non-JSON additional_info, skip silently */ }
+            }
+        });
+
+        if (!hasEnrolled) {
+            enrolledList.innerHTML = `<div style="text-align:center;padding:30px;color:#666;">No enrolled courses yet. Approved applications will appear here.</div>`;
+        }
+        if (!hasDocuments) {
+            documentsList.innerHTML = `<div style="text-align:center;padding:30px;color:#666;">No documents found yet. Submit an application with uploaded documents to see them here.</div>`;
+        }
+    }
+
+    // ── Page initialisation ───────────────────────────────────────────────────
+
+    document.addEventListener('DOMContentLoaded', async () => {
+
+        // Wire up modal close button
+        const closeBtn = document.querySelector('.close-modal');
+        if (closeBtn) closeBtn.onclick = closeCancelModal;
+
+        // Auth guard
+        if (typeof isLoggedIn === 'undefined') {
+            alert('api.js not loaded. Please ensure frontend/js/api.js exists.');
+            return;
+        }
+        if (!isLoggedIn()) { window.location.href = 'login.html'; return; }
+
+        const user = getCurrentUser();
+        if (!user || user.role !== 'student') {
+            alert('Student login required.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // Personalise UI
+        document.getElementById('studentName').textContent  = user.name || 'Student';
+        document.getElementById('studentId').textContent    = 'Student ID: ' + (user.student_id || '-');
+        document.getElementById('welcomeTitle').textContent = 'Welcome Back, ' + (user.name || 'Student') + '!';
+
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) logout();
+        });
+
+        // Sidebar scroll nav
+        initSidebarNav();
+
+        // Load applications from API
+        try {
+            const result = await getMyApplications();
+            renderApplications(result.applications || []);
+        } catch (e) {
+            document.getElementById('applicationsList').innerHTML =
+                '<div style="text-align:center;padding:30px;color:#c00;">Error loading applications: ' + e.message + '</div>';
+        }
+    });
+
+    </script>
+    <script src="../js/search.js"></script>
+</body>
+</html>
